@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <h2>Todo list</h2>
+<ul id="todoList"></ul> 
+
+<div>
+  <input type="text" id="addTask">
+  <button id="submit">Add It</button>
+
+  <button onclick="saveTasks()">SAVE</button>
+
+  <h3>Completed</h3>
+  <ul id="doneList"></ul>
+
+  <button onclick="clearCompleted()">Clear</button>
+</div>
+
+<script>
+  let submit = document.getElementById('submit');
+  let todo = document.getElementById('todoList');
+  let addTask = document.getElementById('addTask');
+  let doneList = document.getElementById('doneList');
+
+  let list = [];
+
+  submit.addEventListener("click", () => {
+    if (addTask.value.trim() !== '') {
+      let index = list.length;
+      list.push(addTask.value);
+
+      todo.innerHTML += `
+        <li id="task-${index}">
+          <button onclick="complete(${index})">${addTask.value}</button>
+        </li>
+      `;
+
+      addTask.value = "";
+    }
+  });
+
+  function complete(id) {
+    doneList.innerHTML += `<li>${list[id]}</li>`;
+    document.getElementById(`task-${id}`).remove();
+  }
+
+  function clearCompleted() {
+    doneList.innerHTML = "";
+  }
+
+  function saveTasks() {
+    localStorage.setItem("todos", JSON.stringify(list));
+    alert("Tasks saved!");
+  }
+</script>
+
+</body>
+</html>
